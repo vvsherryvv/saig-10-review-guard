@@ -1,5 +1,5 @@
 const $ = (s) => document.getElementById(s),
-  num = Number(location.search.slice(1)) || 7,
+  num = Number(location.search.slice(1)) || 10,
   names = ["轨迹溯源", "遮面与包裹", "一句话查图", "统一复核"],
   cams = ["巴公房子", "街心广场", "江滩步道", "老街牌坊"],
   steps = [
