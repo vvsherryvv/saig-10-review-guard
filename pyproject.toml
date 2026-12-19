@@ -1,7 +1,7 @@
 [project]
-name = "saig-street-suite"
+name = "saig-10-review-guard"
 version = "1.0.0"
-description = "江岸公共安全端侧视觉 AI · #07-#10 街区多点位溯源、遮面包裹观察、一句话查图与统一复核平台"
+description = "#10 统一预警复核与值班日报平台（端侧统一 UI 工程版）"
 requires-python = ">=3.10"
 
 [tool.pytest.ini_options]
