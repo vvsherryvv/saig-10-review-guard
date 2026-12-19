@@ -46,6 +46,10 @@ function record(action) {
   });
   localStorage.setItem(key, JSON.stringify(log));
   historyLog = log;
+  if (backupKey) {
+    api("api/journals/save", { ...backupKey, entries: log, report: report() })
+      .catch((error) => console.warn("归档失败，已保留浏览器记录", error));
+  }
   desk();
 }
 function report() {
@@ -93,4 +97,23 @@ function report() {
       )
       .join("\n")
   );
+}
+
+// The standalone preview and default installation keep browser-only history.
+let backupKey;
+async function restoreJournal() {
+  if (new URLSearchParams(location.search).get("backup") !== "1") return;
+  const browser = localStorage.getItem("desk-browser") || crypto.randomUUID();
+  localStorage.setItem("desk-browser", browser);
+  backupKey = { browser, day };
+  try {
+    const saved = await api("api/journals/read", backupKey);
+    if (saved && !historyLog.length) {
+      historyLog = saved.entries;
+      localStorage.setItem(key, JSON.stringify(historyLog));
+    }
+  } catch (error) {
+    console.warn("本地归档未启用，继续使用浏览器记录", error);
+    backupKey = null;
+  }
 }

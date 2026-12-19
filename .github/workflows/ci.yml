@@ -19,4 +19,4 @@ jobs:
       - run: python -m pip install pytest ruff
       - run: make lint
       - run: ruff check --select F821,F822,F823 backend
-      - run: python -m pytest -v tests/test_layout.py tests/test_lexicon_and_rules.py tests/test_conditions.py
+      - run: python -m pytest -v tests/test_layout.py tests/test_lexicon_and_rules.py tests/test_conditions.py tests/test_review_store.py

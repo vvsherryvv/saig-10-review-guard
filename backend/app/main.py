@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -28,3 +30,11 @@ if camera_frames_dir.is_dir():
 @app.get("/")
 def home():
     return FileResponse(root / "frontend/index.html")
+
+
+# Browser storage remains authoritative unless the operator enables local backups.
+
+if os.getenv("SAIG_REVIEW_BACKUP") == "1":
+    from .api.journals import router as journals
+
+    app.include_router(journals)

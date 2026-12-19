@@ -46,6 +46,7 @@ async function boot() {
   if (num === 10) {
     await loadScript("services/review");
     await loadScript("views/review");
+    await restoreJournal();
     return desk();
   }
   await loadScript(num === 8 ? "compat/observation" : "compat/retrieval");

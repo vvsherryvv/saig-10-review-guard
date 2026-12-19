@@ -19,4 +19,4 @@ lint:
 check: lint test
 
 benchmark:
-	$(VENV) -m pytest -v tests/test_evidence.py
+	$(VENV) -m pytest -v tests/test_review_store.py tests/test_evidence.py tests/test_journal_api.py
